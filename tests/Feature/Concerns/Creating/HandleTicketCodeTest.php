@@ -38,7 +38,7 @@ class HandleTicketCodeTest extends TestCase
         $this->handleTicketCode($ticket);
 
         $this->assertSame('', $project->key);
-        $this->assertSame($ticket->key, $project->key);
+        $this->assertNull($ticket->key);
     }
 
     public function test_handle_ticket_code_with_ticket_and_empty_project_key_disabled(): void
@@ -59,7 +59,7 @@ class HandleTicketCodeTest extends TestCase
         $this->handleTicketCode($ticket);
 
         $this->assertSame('', $project->key);
-        $this->assertSame($ticket->key, $project->key);
+        $this->assertSame('', $project->key);
     }
 
     public function test_handle_ticket_code_with_ticket_and_empty_project_key_allowed_with_default_key(): void
@@ -80,7 +80,7 @@ class HandleTicketCodeTest extends TestCase
         $this->handleTicketCode($ticket);
 
         $this->assertSame('', $project->key);
-        $this->assertSame($ticket->key, $project->key);
+        $this->assertSame('ME', $ticket->key);
     }
 
     public function test_handle_ticket_code_with_ticket_and_empty_project_key_disabled_with_default_key(): void

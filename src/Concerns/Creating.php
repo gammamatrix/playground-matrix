@@ -15,16 +15,16 @@ use Playground\Matrix\Models\Ticket;
  */
 trait Creating
 {
-    protected function getProjectKey(Ticket $ticket): string
+    protected function getProjectKey(Ticket $ticket): ?string
     {
         $key = config('playground-matrix.keys.default');
-        $key = is_string($key) ? $key : '';
+        $key = is_string($key) ? $key : null;
 
         $project = $ticket->project_id ? $ticket->project()->first() : null;
 
         if ($project) {
             if (! $project->key) {
-                if (config('playground-matrix.keys.allow_empty')) {
+                if (config('playground-matrix.keys.allow_empty') && empty($key)) {
                     $key = '';
                 }
             } else {
@@ -32,16 +32,23 @@ trait Creating
             }
         }
 
-        return $key;
+        return empty($key) ? null : $key;
     }
 
-    protected function handleTicketCode(Ticket $ticket): void
+    protected function handleTicketCode(Ticket $ticket, string|false|null $project_id = false): void
     {
-        if (empty($ticket->project_id)) {
-            return;
+        $hasKey = ! empty($ticket->key);
+        $changed = $project_id !== false && $project_id !== $ticket->project_id;
+
+        if (! $changed) {
+            if ($hasKey) {
+                return;
+            }
         }
 
-        $ticket->key = $this->getProjectKey($ticket);
+        $key = $this->getProjectKey($ticket);
+
+        $ticket->key = $key;
 
         if (! $ticket->key && ! config('playground-matrix.keys.allow_empty')) {
             return;
@@ -51,7 +58,7 @@ trait Creating
         $next = is_int($code) && $code > 0 ? ++$code : 1;
         $slug = sprintf(
             '%1$s%2$s%3$d',
-            $ticket->key,
+            $ticket->key ?? '',
             $ticket->key ? '-' : '',
             $next
         );

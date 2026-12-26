@@ -37,7 +37,7 @@ class GetProjectKeyTest extends TestCase
 
         $key = $this->getProjectKey($ticket);
 
-        $this->assertSame('', $key);
+        $this->assertNull($key);
     }
 
     public function test_get_project_key_with_ticket_and_empty_project_key_disabled(): void
@@ -57,7 +57,7 @@ class GetProjectKeyTest extends TestCase
 
         $key = $this->getProjectKey($ticket);
 
-        $this->assertSame('', $key);
+        $this->assertNull($key);
     }
 
     public function test_get_project_key_with_ticket_and_empty_project_key_allowed_with_default_key(): void
@@ -77,7 +77,7 @@ class GetProjectKeyTest extends TestCase
 
         $key = $this->getProjectKey($ticket);
 
-        $this->assertSame('', $key);
+        $this->assertSame('ME', $key);
     }
 
     public function test_get_project_key_with_ticket_and_empty_project_key_disabled_with_default_key(): void
