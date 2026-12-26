@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <crap_result>
   <project/>
-  <timestamp>2026-10-28 19:43:39</timestamp>
+  <timestamp>2026-12-26 17:23:15</timestamp>
   <stats>
     <name>Method Crap Stats</name>
     <methodCount>362</methodCount>
     <crapMethodCount>0</crapMethodCount>
     <crapLoad>0</crapLoad>
-    <totalCrap>398</totalCrap>
+    <totalCrap>402</totalCrap>
     <crapMethodPercent>0</crapMethodPercent>
   </stats>
   <methods>
@@ -15,10 +15,10 @@
       <package>Playground\Matrix\Concerns</package>
       <className>Playground\Matrix\Concerns\Creating</className>
       <methodName>getProjectKey</methodName>
-      <methodSignature>getProjectKey(Ticket $ticket): string</methodSignature>
-      <fullMethod>getProjectKey(Ticket $ticket): string</fullMethod>
-      <crap>6</crap>
-      <complexity>6</complexity>
+      <methodSignature>getProjectKey(Ticket $ticket): ?string</methodSignature>
+      <fullMethod>getProjectKey(Ticket $ticket): ?string</fullMethod>
+      <crap>8</crap>
+      <complexity>8</complexity>
       <coverage>100</coverage>
       <crapLoad>0</crapLoad>
     </method>
@@ -26,11 +26,11 @@
       <package>Playground\Matrix\Concerns</package>
       <className>Playground\Matrix\Concerns\Creating</className>
       <methodName>handleTicketCode</methodName>
-      <methodSignature>handleTicketCode(Ticket $ticket): void</methodSignature>
-      <fullMethod>handleTicketCode(Ticket $ticket): void</fullMethod>
-      <crap>7</crap>
-      <complexity>7</complexity>
-      <coverage>100</coverage>
+      <methodSignature>handleTicketCode(Ticket $ticket, string|false|null $project_id): void</methodSignature>
+      <fullMethod>handleTicketCode(Ticket $ticket, string|false|null $project_id): void</fullMethod>
+      <crap>9</crap>
+      <complexity>9</complexity>
+      <coverage>95</coverage>
       <crapLoad>0</crapLoad>
     </method>
     <method>
